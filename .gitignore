@@ -1,0 +1,29 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+
+# Local/raw data and generated ML artifacts
+data/raw/
+data/processed/
+data/interim/
+artifacts/
+models/*
+reports/figures/
+reports/results/
+*.joblib
+*.pkl
+*.keras
+*.h5
+
+# Local environment files
+.env
+.env.*
+!.env.example
