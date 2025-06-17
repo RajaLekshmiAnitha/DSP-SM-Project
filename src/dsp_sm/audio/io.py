@@ -84,6 +84,50 @@ def audit_audio_files(
     )
 
 
+def load_waveform(path: Path | str, mono: bool = True) -> tuple[object, int]:
+    """Load a waveform as float32 samples.
+
+    The preferred backend is `soundfile`; `scipy.io.wavfile` is used as a
+    practical fallback for the Figshare WAV files.
+    """
+
+    audio_path = Path(path)
+    try:
+        import soundfile as sf
+
+        samples, sample_rate_hz = sf.read(audio_path, dtype="float32")
+    except ImportError:
+        from scipy.io import wavfile
+
+        sample_rate_hz, samples = wavfile.read(audio_path)
+
+    import numpy as np
+
+    array = np.asarray(samples, dtype=np.float32)
+    if mono and array.ndim == 2:
+        array = array.mean(axis=1, dtype=np.float32)
+    return array, int(sample_rate_hz)
+
+
+def write_waveform(path: Path | str, samples: object, sample_rate_hz: int) -> None:
+    """Write float32 waveform samples to a WAV file."""
+
+    import numpy as np
+
+    output_path = Path(path)
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    array = np.asarray(samples, dtype=np.float32)
+
+    try:
+        import soundfile as sf
+
+        sf.write(output_path, array, sample_rate_hz)
+    except ImportError:
+        from scipy.io import wavfile
+
+        wavfile.write(output_path, sample_rate_hz, array)
+
+
 def _probe_with_soundfile(path: Path) -> AudioInfo | None:
     try:
         import soundfile as sf
