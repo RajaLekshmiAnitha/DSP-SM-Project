@@ -1,0 +1,58 @@
+[build-system]
+requires = ["setuptools==80.9.0", "wheel==0.45.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dsp-sm-parkinson-voice"
+version = "1.0.0"
+description = "DSP-SM Parkinson voice classification project."
+requires-python = ">=3.11,<3.12"
+authors = [
+  { name = "RajaLekshmiAnitha", email = "rajalekshmianitha@gmail.com" }
+]
+license = { text = "MIT" }
+classifiers = [
+  "Programming Language :: Python :: 3.11",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+  "Topic :: Multimedia :: Sound/Audio :: Analysis",
+]
+dependencies = [
+  "numpy==2.2.6",
+  "scipy==1.15.3",
+  "pandas==2.2.3",
+  "scikit-learn==1.6.1",
+  "librosa==0.11.0",
+  "soundfile==0.13.1",
+  "matplotlib==3.10.3",
+  "joblib==1.4.2",
+  "typer==0.15.2",
+  "openpyxl==3.1.5",
+]
+
+[project.optional-dependencies]
+hmm = ["hmmlearn==0.3.3"]
+neural = ["tensorflow==2.19.0"]
+plots = ["seaborn==0.13.2"]
+dev = [
+  "pytest==8.3.5",
+  "ruff==0.11.0",
+  "tqdm==4.67.1",
+]
+combined = ["python-speech-features==0.6"]
+
+[project.scripts]
+dsp-sm = "dsp_sm.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
