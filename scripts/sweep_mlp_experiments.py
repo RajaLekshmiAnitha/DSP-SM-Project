@@ -1,4 +1,4 @@
-"""Run a small MLP experiment grid over project feature sets."""
+"""Run a small MLP experiment grid over acoustic feature sets."""
 
 from __future__ import annotations
 
